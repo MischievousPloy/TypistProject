@@ -10,8 +10,13 @@
 <div id="wordDiv"></div>
 <div id="score"></div>
 
-<div>Registration closes in <span id="time">00:00</span> minutes!</div>
-<input id="wordInput"></input>
+<div>Registration closes in <span id="timeSpan">00:00</span> seconds!</div>
+<input id="wordInput" placeholder="Enter REDI to start"></input>
+<br>
+<div style="display: flex; align-items: center; gap: 10px;">
+    <span id="statistics"></span>
+    <button id="tryAgainButton" onclick="newGame()">Try again!</button>
+</div>
 
     <script src="script.js"></script>
 </body>
