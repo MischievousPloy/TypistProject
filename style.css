@@ -1,67 +1,161 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+
+    background-color: #10101f;
+    color: #FFFFFF;
+}
+
+header {
+    padding: 20px 8%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #00F5FF;
+
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.5);
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 85vh;
+    padding: 20px;
+}
+
+/* The center card, where the game is displayed with score and timer*/
+
 .game-card {
     display: grid;
     grid-template-columns: 3fr 1fr;
-    gap: 20px;
-    border: 2px solid #444;
-    border-radius: 15px;
-    padding: 30px;
+    gap: 30px;
+
     width: 80%;
-}
+    max-width: 1100px;
+    padding: 40px;
 
-.game-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
+    background-color: #19192D;
 
-.stat-box {
-    border: 1px solid #666;
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
-}
+    border: 2px solid #00F5FF;
+    border-radius: 12px;
 
-#wordInput {
-    margin-top: 25px;
-    padding: 12px;
-    font-size: 1.2rem;
-    text-align: center;
-    width: 70%;
+    box-shadow:
+        0 0 10px rgba(0, 245, 255, 0.3),
+        0 0 30px rgba(0, 245, 255, 0.1);
 }
-
-#statistics {
-    margin-top: 20px;
-    text-align: center;
-}
-
-#tryAgainButton {
-    margin-top: 15px;
-    padding: 10px 20px;
-    cursor: pointer;
-    display: none;
-}
-
 
 .typing-area {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
 }
 
 #wordDiv {
-    font-size: 2rem;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00F5FF;
+
     text-align: center;
     overflow-wrap: break-word;
+
+    text-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
 }
 
-main {
+#wordInput {
+    width: 90%;
+    padding: 15px;
+
+    font-size: 1.2rem;
+    font-family: inherit;
+    text-align: center;
+
+    background-color: #101020;
+    color: #FFFFFF;
+
+    border: 2px solid #393958;
+    border-radius: 6px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#wordInput:focus {
+    border-color: #00F5FF;
+    box-shadow: 0 0 12px rgba(0, 245, 255, 0.4);
+}
+
+#wordInput::placeholder {
+    color: #8585A8;
+}
+
+#statistics {
+    color: #72dd57;
+    text-align: center;
+}
+
+#tryAgainButton {
+    padding: 12px 25px;
+
+    background-color: #72dd57;
+    color: #101020;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1rem;
+
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#tryAgainButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(79, 255, 88, 0.6);
+}
+
+.game-stats {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 80vh;
+    gap: 20px;
 }
 
+.stat-box {
+    padding: 25px;
+    text-align: center;
+
+    background-color: #22223D;
+
+    border: 1px solid #393958;
+    border-radius: 8px;
+}
+
+.stat-box h3 {
+    margin-top: 0;
+    color: #72dd57;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+#score,
+#timeSpan {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #00F5FF;
+
+    text-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
+}
 
 
