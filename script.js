@@ -1,4 +1,4 @@
-let words = ["word1","word2","word3","word4","word5","word6"];
+let words = [];
 let score = 0;
 let inputBox = document.getElementById("wordInput");
 let wordDiv = document.getElementById("wordDiv");
@@ -48,7 +48,7 @@ scoreDiv.textContent = "Our score is " + score;
 
 
 
-let time = 10;
+let time = 60;
 
 const inputHandler = function(e) {
   if(globalWord === "REDI" && inputBox.value === globalWord){
@@ -59,8 +59,9 @@ const inputHandler = function(e) {
   }
   console.log(time)
   if(inputBox.value === globalWord){
-
-        score++;
+        if(globalWord !== "REDI"){
+            score++;
+        }
         console.log("Our input is " + inputBox.value);
         console.log("Our global word is " + globalWord);
         console.log("Our score word is " + score);
@@ -146,3 +147,16 @@ function newGame(){
 //         display = document.querySelector('#time');
 //     startTimer(fiveMinutes, display);
 // };
+
+
+
+async function main() {
+let response = await fetch ("https://random-word-api.herokuapp.com/word?number=100");
+let data = await response.json();
+console.log(data);
+for(let i =0; i<data.length; i++){
+    words.push(data[i]);
+}
+console.log(words);
+}
+main()
