@@ -8,14 +8,16 @@
 </head>
 <body>
 
-     <header>
+    <header>
         <h1>Typist</h1>
     </header>
 
-    <!-- Moved the game into a "card" for easier styling in css
+
+     <!-- Moved the game into a "card" for easier styling in css
      would assign the card an outline to distinguish between the foreground (the game) and background
      Background can have other elements, like game mode, options, menu or whatever is planned next -->
-     
+
+
     <main>
         <div class="game-card">
 
@@ -24,7 +26,18 @@
 
                 <div id="wordDiv"></div>
 
-                <input id="wordInput" type="text">
+                <input
+                    id="wordInput"
+                    type="text"
+                    placeholder="Enter REDI to start"
+                    autocomplete="off"
+                >
+
+                <div id="statistics"></div>
+
+                <button id="tryAgainButton" onclick="newGame()">
+                    Try again!
+                </button>
 
             </div>
 
@@ -38,7 +51,7 @@
 
                 <div class="stat-box">
                     <h3>Time remaining</h3>
-                    <div id="time">00:00</div>
+                    <div id="timeSpan">00:10</div>
                 </div>
 
             </div>
@@ -47,5 +60,6 @@
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>

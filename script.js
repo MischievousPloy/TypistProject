@@ -4,6 +4,14 @@ let inputBox = document.getElementById("wordInput");
 let wordDiv = document.getElementById("wordDiv");
 let submitButton = document.getElementById("submitButton");
 let scoreDiv = document.getElementById("score");
+let statistics = document.getElementById("statistics");
+let timeSpan = document.getElementById("timeSpan");
+let tryAgainButton = document.getElementById("tryAgainButton");
+tryAgainButton.style.display = "none";
+
+
+
+let startGame = false;;
 
 function generateWord(){
     let randomNum = Math.floor(Math.random() * words.length);
@@ -11,7 +19,7 @@ function generateWord(){
 
     return words[randomNum];
 }
-let globalWord =  generateWord();
+let globalWord =  "REDI";
 console.log("Our SECRET WORD IS " + globalWord);
 
 wordDiv.textContent = globalWord;
@@ -40,8 +48,16 @@ scoreDiv.textContent = "Our score is " + score;
 
 
 
+let time = 10;
 
 const inputHandler = function(e) {
+  if(globalWord === "REDI" && inputBox.value === globalWord){
+    Start();
+  }
+  if(!startGame){
+    return;
+  }
+  console.log(time)
   if(inputBox.value === globalWord){
 
         score++;
@@ -67,25 +83,66 @@ wordInput.addEventListener('propertychange', inputHandler);
 
 
 
+
+
+
 function startTimer(duration, display) {
-    let timer = duration, minutes, seconds;
-    setInterval(function () {
-        minutes = parseInt(timer / 60, 10);
-        seconds = parseInt(timer % 60, 10);
+    let timer = duration;
+
+    let interval = setInterval(function () {
+
+
+        let minutes = parseInt(timer / 60, 10);
+        let seconds = parseInt(timer % 60, 10);
 
         minutes = minutes < 10 ? "0" + minutes : minutes;
         seconds = seconds < 10 ? "0" + seconds : seconds;
 
         display.textContent = minutes + ":" + seconds;
 
-        if (--timer < 0) {
-            timer = duration;
+        if (timer <= 0) {
+            clearInterval(interval);
+            endGame();
+            return;
         }
+
+        timer--;
+
     }, 1000);
 }
 
-window.onload = function () {
-    let fiveMinutes = 60,
-        display = document.querySelector('#time');
-    startTimer(fiveMinutes, display);
-};
+
+
+function endGame(){
+    startGame = false;
+    let wordsPerSecond = (score / time).toFixed(2);
+    statistics.textContent = "You scored " + score + " words. Congratulations!"
+    +" Words per second: " + wordsPerSecond
+    globalWord = "REDI";
+    tryAgainButton.style.display = "block";
+}
+function Start(){
+    startGame = true;
+    startTimer(time, timeSpan);
+    wordInput.placeholder = "";
+    
+}
+function newGame(){
+    score = 0;
+    startGame = true;
+    globalWord = "REDI";
+    wordDiv.textContent = globalWord;
+    scoreDiv.textContent = "Our score is " + score;
+    tryAgainButton.style.display = "none";
+    statistics.textContent = "";
+    wordInput.placeholder = "Enter REDI to start";
+
+
+}
+
+
+// window.onload = function () {
+//     let fiveMinutes = 60,
+//         display = document.querySelector('#time');
+//     startTimer(fiveMinutes, display);
+// };
