@@ -1,0 +1,67 @@
+.game-card {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    border: 2px solid #444;
+    border-radius: 15px;
+    padding: 30px;
+    width: 80%;
+}
+
+.game-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.stat-box {
+    border: 1px solid #666;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+#wordInput {
+    margin-top: 25px;
+    padding: 12px;
+    font-size: 1.2rem;
+    text-align: center;
+    width: 70%;
+}
+
+#statistics {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#tryAgainButton {
+    margin-top: 15px;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: none;
+}
+
+
+.typing-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#wordDiv {
+    font-size: 2rem;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+
+

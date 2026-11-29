@@ -3,21 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Typist</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   
-<div id="wordDiv"></div>
-<div id="score"></div>
 
-<div>Registration closes in <span id="timeSpan">00:00</span> seconds!</div>
-<input id="wordInput" placeholder="Enter REDI to start"></input>
-<br>
-<div style="display: flex; align-items: center; gap: 10px;">
-    <span id="statistics"></span>
-    <button id="tryAgainButton" onclick="newGame()">Try again!</button>
-</div>
+    <header>
+        <h1>Typist</h1>
+    </header>
+
+
+     <!-- Moved the game into a "card" for easier styling in css
+     would assign the card an outline to distinguish between the foreground (the game) and background
+     Background can have other elements, like game mode, options, menu or whatever is planned next -->
+
+
+    <main>
+        <div class="game-card">
+
+            <!-- Left column: Typing area -->
+            <div class="typing-area">
+
+                <div id="wordDiv"></div>
+
+                <input
+                    id="wordInput"
+                    type="text"
+                    placeholder="Enter REDI to start"
+                    autocomplete="off"
+                >
+
+                <div id="statistics"></div>
+
+                <button id="tryAgainButton" onclick="newGame()">
+                    Try again!
+                </button>
+
+            </div>
+
+            <!-- Right column: Statistics -->
+            <div class="game-stats">
+
+                <div class="stat-box">
+                    <h3>Score</h3>
+                    <div id="score">0</div>
+                </div>
+
+                <div class="stat-box">
+                    <h3>Time remaining</h3>
+                    <div id="timeSpan">00:10</div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
