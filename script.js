@@ -23,7 +23,7 @@ let globalWord =  "REDI";
 console.log("Our SECRET WORD IS " + globalWord);
 
 wordDiv.textContent = globalWord;
-scoreDiv.textContent = "Our score is " + score;
+scoreDiv.textContent = score;
 
 
 // function checkCorrectness(){
@@ -68,7 +68,7 @@ const inputHandler = function(e) {
 
         globalWord = generateWord();
         wordDiv.textContent = globalWord;
-        scoreDiv.textContent = "Our score is " + score;
+        scoreDiv.textContent = score;
         console.log("Our global new word is " + globalWord);
 
         inputBox.value = "";

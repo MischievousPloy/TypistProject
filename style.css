@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -6,8 +7,8 @@ body {
     margin: 0;
     font-family: 'Courier New', monospace;
 
-    background-color: #10101f;
-    color: #FFFFFF;
+    background-color: #F2E8DF;
+    color: #3E3936;
 }
 
 header {
@@ -18,9 +19,7 @@ header h1 {
     margin: 0;
     font-size: 2.5rem;
     font-weight: 900;
-    color: #00F5FF;
-
-    text-shadow: 0 0 12px rgba(0, 245, 255, 0.5);
+    color: #BF6D50;
 }
 
 main {
@@ -32,26 +31,70 @@ main {
     padding: 20px;
 }
 
-/* The center card, where the game is displayed with score and timer*/
+/* Main game card */
 
 .game-card {
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
 
     width: 80%;
-    max-width: 1100px;
+    max-width: 1500px;
     padding: 40px;
 
-    background-color: #19192D;
-
-    border: 2px solid #00F5FF;
-    border-radius: 12px;
-
-    box-shadow:
-        0 0 10px rgba(0, 245, 255, 0.3),
-        0 0 30px rgba(0, 245, 255, 0.1);
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
+
+/* Score and timer at the top */
+
+.game-stats {
+    order: -1;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    width: 100%;
+}
+
+/* Score on right */
+.game-stats .stat-box:first-child {
+    order: 2;
+    text-align: right;
+}
+
+/* Timer on left */
+.game-stats .stat-box:nth-child(2) {
+    order: 1;
+    text-align: left;
+}
+
+.stat-box {
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.stat-box h3 {
+    margin: 0 0 8px;
+
+    color: #9C8D83;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#score,
+#timeSpan {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #BF6D50;
+}
+
+/* Typing area below the statistics */
 
 .typing-area {
     display: flex;
@@ -59,18 +102,20 @@ main {
     justify-content: center;
     align-items: center;
     gap: 20px;
+
+    width: 100%;
 }
 
 #wordDiv {
     font-size: 3rem;
-    font-weight: bold;
-    color: #00F5FF;
+    font-weight: normal;
+    color: #3E3936;
 
     text-align: center;
     overflow-wrap: break-word;
-
-    text-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
 }
+
+/* Text input */
 
 #wordInput {
     width: 90%;
@@ -80,10 +125,10 @@ main {
     font-family: inherit;
     text-align: center;
 
-    background-color: #101020;
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #3E3936;
 
-    border: 2px solid #393958;
+    border: 1px solid #D7C6BA;
     border-radius: 6px;
 
     outline: none;
@@ -91,71 +136,59 @@ main {
 }
 
 #wordInput:focus {
-    border-color: #00F5FF;
-    box-shadow: 0 0 12px rgba(0, 245, 255, 0.4);
+    border-color: #BF6D50;
+    box-shadow: 0 0 0 3px rgba(191, 109, 80, 0.12);
 }
 
 #wordInput::placeholder {
-    color: #8585A8;
+    color: #A99B91;
 }
 
+/* Game feedback */
+
 #statistics {
-    color: #72dd57;
+    color: #668769;
     text-align: center;
 }
+
+/* Try again button */
 
 #tryAgainButton {
     padding: 12px 25px;
 
-    background-color: #72dd57;
-    color: #101020;
+    background-color: #BF6D50;
+    color: #FFFFFF;
 
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
 
     font-family: inherit;
     font-weight: bold;
     font-size: 1rem;
 
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 #tryAgainButton:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(79, 255, 88, 0.6);
+    background-color: #A9563D;
+    transform: translateY(-2px);
 }
 
-.game-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+/* Small screens */
+
+@media (max-width: 700px) {
+    .game-card {
+        width: 100%;
+        padding: 25px;
+    }
+
+    #wordDiv {
+        font-size: 2rem;
+    }
+
+    #score,
+    #timeSpan {
+        font-size: 1.5rem;
+    }
 }
-
-.stat-box {
-    padding: 25px;
-    text-align: center;
-
-    background-color: #22223D;
-
-    border: 1px solid #393958;
-    border-radius: 8px;
-}
-
-.stat-box h3 {
-    margin-top: 0;
-    color: #72dd57;
-    font-size: 1rem;
-    text-transform: uppercase;
-}
-
-#score,
-#timeSpan {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #00F5FF;
-
-    text-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
-}
-
-
