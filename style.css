@@ -1,11 +1,13 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap');
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: 'Courier New', monospace;
+    font-family: 'DM Mono', monospace;
 
     background-color: #F2E8DF;
     color: #3E3936;
@@ -13,6 +15,10 @@ body {
 
 header {
     padding: 20px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 header h1 {
@@ -29,6 +35,32 @@ main {
 
     min-height: 85vh;
     padding: 20px;
+}
+
+.mode-button {
+    display: inline-block;
+
+    padding: 10px 20px;
+
+    background-color: #E9DDD2;
+    color: #9D5038;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.mode-button:hover {
+    background-color: #BF6D50;
+    color: #FFFFFF;
 }
 
 /* Main game card */
@@ -107,9 +139,11 @@ main {
 }
 
 #wordDiv {
-    font-size: 3rem;
-    font-weight: normal;
+    font-size: 2.2rem;
+    font-weight: 400;
     color: #3E3936;
+
+    line-height: 1.6;
 
     text-align: center;
     overflow-wrap: break-word;

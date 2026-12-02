@@ -58,6 +58,28 @@ const inputHandler = function(e) {
     return;
   }
   console.log(time)
+
+    count = inputBox.value.length - 1;
+  console.log("Count is "+count);
+  console.log(length);
+  if(globalWord === "REDI"){
+      count = 0;
+  }
+  for(let i = 0; i <= count; i++){
+      if(inputBox.value[i] !== globalWord[i]){
+          console.log(inputBox.value[0]);
+          console.log(globalWord[i]);
+
+        inputBox.style.color = "red";
+        count = inputBox.value.length;
+        break;
+    }
+    else{
+        inputBox.style.color = "green";
+    }
+  }
+
+  
   if(inputBox.value === globalWord){
         if(globalWord !== "REDI"){
             score++;
