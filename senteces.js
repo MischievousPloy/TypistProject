@@ -7,8 +7,7 @@ let scoreDiv = document.getElementById("score");
 let statistics = document.getElementById("statistics");
 let timeSpan = document.getElementById("timeSpan");
 let tryAgainButton = document.getElementById("tryAgainButton");
-wordInput.addEventListener('input', inputHandler);
-wordInput.addEventListener('propertychange', inputHandler);
+
 tryAgainButton.style.display = "none";
 let gameMode = "Sentences";
 let startGame = false;
@@ -86,7 +85,7 @@ function startTimer(duration, display) {
         if (timer <= 0) {
             clearInterval(interval);
             endGame();
-            
+
             return;
         }
         timer--;
@@ -136,3 +135,8 @@ for(let i =0; i<data.quotes.length; i++){
 }
 
 }
+
+
+
+wordInput.addEventListener('input', inputHandler);
+wordInput.addEventListener('propertychange', inputHandler);

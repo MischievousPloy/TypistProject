@@ -8,8 +8,7 @@ let statistics = document.getElementById("statistics");
 let timeSpan = document.getElementById("timeSpan");
 let tryAgainButton = document.getElementById("tryAgainButton");
 tryAgainButton.style.display = "none";
-wordInput.addEventListener('input', inputHandler);
-wordInput.addEventListener('propertychange', inputHandler);
+
 
 
 let time = 10;
@@ -88,7 +87,7 @@ function startTimer(duration, display) {
             endGame();
             saveSession(score, gameMode);
             displaySessions();
-            
+
             return;
         }
         timer--;
@@ -172,3 +171,8 @@ function displaySessions() {
         sessionList.appendChild(sessionItem);
     }
 }
+
+
+
+wordInput.addEventListener('input', inputHandler);
+wordInput.addEventListener('propertychange', inputHandler);
