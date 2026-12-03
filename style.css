@@ -17,8 +17,9 @@ header {
     padding: 20px 8%;
 
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
 }
 
 header h1 {
@@ -29,12 +30,15 @@ header h1 {
 }
 
 main {
-    display: flex;
-    justify-content: center;
+    display: grid;
+
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+
     align-items: center;
+    gap: 40px;
 
     min-height: 85vh;
-    padding: 20px;
+    padding: 20px 5%;
 }
 
 .mode-button {
@@ -70,9 +74,10 @@ main {
     flex-direction: column;
     gap: 35px;
 
-    width: 80%;
-    max-width: 1500px;
-    padding: 40px;
+    width: 100%;
+    max-width: 1000px;
+    min-width: 0;
+    justify-self: center;
 
     background: transparent;
     border: none;
@@ -90,6 +95,8 @@ main {
     align-items: flex-start;
 
     width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
 }
 
 /* Score on right */
@@ -225,4 +232,38 @@ main {
     #timeSpan {
         font-size: 1.5rem;
     }
+}
+
+/* Session History */
+
+.session-history {
+    padding: 20px;
+    border-left: 1px solid #D7C6BA;
+}
+
+.session-history h2 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #BF6D50;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+#sessionList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+#sessionList li {
+    padding: 15px 0;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+
+    color: #3E3936;
+
+    border-bottom: 1px solid #D7C6BA;
 }
