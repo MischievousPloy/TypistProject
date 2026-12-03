@@ -23,7 +23,7 @@ let globalWord =  "REDI";
 console.log("Our SECRET WORD IS " + globalWord);
 
 wordDiv.textContent = globalWord;
-scoreDiv.textContent = "Our score is " + score;
+scoreDiv.textContent = score;
 
 
 // function checkCorrectness(){
@@ -54,10 +54,35 @@ const inputHandler = function(e) {
   if(globalWord === "REDI" && inputBox.value === globalWord){
     Start();
   }
-  if(!startGame){
-    return;
-  }
+//   if(!startGame){
+//     return;
+//   }
   console.log(time)
+
+    count = inputBox.value.length - 1;
+  console.log("Count is "+count);
+  console.log(length);
+//   if(globalWord === "REDI"){
+//     console.log(globalWord);
+//       count = 3;
+//   }
+console.log("COUNT IS "+ count);
+  for(let i = 0; i <= count; i++){
+    console.log("HAPPENED");
+      if(inputBox.value[i] !== globalWord[i]){
+          console.log(inputBox.value[i]);
+          console.log(globalWord[i]);
+
+        inputBox.style.color = "red";
+        count = inputBox.value.length;
+        break;
+    }
+    else{
+        inputBox.style.color = "green";
+    }
+  }
+
+  
   if(inputBox.value === globalWord){
         if(globalWord !== "REDI"){
             score++;
@@ -68,7 +93,7 @@ const inputHandler = function(e) {
 
         globalWord = generateWord();
         wordDiv.textContent = globalWord;
-        scoreDiv.textContent = "Our score is " + score;
+        scoreDiv.textContent = score;
         console.log("Our global new word is " + globalWord);
 
         inputBox.value = "";
