@@ -9,6 +9,8 @@ let timeSpan = document.getElementById("timeSpan");
 let tryAgainButton = document.getElementById("tryAgainButton");
 tryAgainButton.style.display = "none";
 
+//This is for session history
+let gameMode = "Sentences";
 
 
 let startGame = false;;
