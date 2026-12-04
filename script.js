@@ -9,69 +9,40 @@ let timeSpan = document.getElementById("timeSpan");
 let tryAgainButton = document.getElementById("tryAgainButton");
 tryAgainButton.style.display = "none";
 
-//This is for session history
+
+
+let time = 10;
 let gameMode = "Words";
-
-
 let startGame = false;;
-
-function generateWord(){
-    let randomNum = Math.floor(Math.random() * words.length);
-    
-
-    return words[randomNum];
-}
 let globalWord =  "REDI";
-console.log("Our SECRET WORD IS " + globalWord);
 
 wordDiv.textContent = globalWord;
 scoreDiv.textContent = score;
 
+main()
 
-// function checkCorrectness(){
-//     if(inputBox.value === globalWord){
-
-//         score++;
-//         console.log("Our input is " + inputBox.value);
-//         console.log("Our global word is " + globalWord);
-//         console.log("Our score word is " + score);
-
-//         globalWord = generateWord();
-//         wordDiv.textContent = globalWord;
-//         scoreDiv.textContent = "Our score is " + score;
-//         console.log("Our global new word is " + globalWord);
-
-//         return;
-//     }
-//     inputBox.value = "";
-// console.log("incorrect input");
-// }
+function generateWord(){
+    let randomNum = Math.floor(Math.random() * words.length);
+    
+    return words[randomNum];
+}
 
 
-
-
-let time = 10;
 
 const inputHandler = function(e) {
   if(globalWord === "REDI" && inputBox.value === globalWord){
     Start();
-    createSession(score, gameMode);
+    createSession(score, gameMode);  // Create a session when the game starts to keep record of the score, game mode and date
   }
-//if(!startGame){
-//return;
-//}
-  console.log(time)
 
-    count = inputBox.value.length - 1;
-  console.log("Count is "+count);
-  console.log(length);
+  count = inputBox.value.length - 1;
+
   if(globalWord === "REDI"){
       count = 0;
   }
+
   for(let i = 0; i <= count; i++){
       if(inputBox.value[i] !== globalWord[i]){
-          console.log(inputBox.value[0]);
-          console.log(globalWord[i]);
 
         inputBox.style.color = "red";
         count = inputBox.value.length;
@@ -82,33 +53,20 @@ const inputHandler = function(e) {
     }
   }
 
-  
   if(inputBox.value === globalWord){
         if(globalWord !== "REDI"){
             score++;
         }
-        console.log("Our input is " + inputBox.value);
-        console.log("Our global word is " + globalWord);
-        console.log("Our score word is " + score);
 
         globalWord = generateWord();
         wordDiv.textContent = globalWord;
         scoreDiv.textContent = score;
-        console.log("Our global new word is " + globalWord);
-
         inputBox.value = "";
+
         return;
+
     }
-console.log("incorrect input");
 }
-
-
-wordInput.addEventListener('input', inputHandler);
-wordInput.addEventListener('propertychange', inputHandler);
-
-
-
-
 
 
 
@@ -116,8 +74,6 @@ function startTimer(duration, display) {
     let timer = duration;
 
     let interval = setInterval(function () {
-
-
         let minutes = parseInt(timer / 60, 10);
         let seconds = parseInt(timer % 60, 10);
 
@@ -129,13 +85,12 @@ function startTimer(duration, display) {
         if (timer <= 0) {
             clearInterval(interval);
             endGame();
-            saveSession(score, gameMode);
-            displaySessions();
+            saveSession(score, gameMode); // Save the session to local storage when the game ends
+            displaySessions(); // Load the session history from local storage and display it in table
+            document.getElementById("sessionHistory").hidden = false;
             return;
         }
-
         timer--;
-
     }, 1000);
 }
 
@@ -149,73 +104,110 @@ function endGame(){
     globalWord = "REDI";
     tryAgainButton.style.display = "block";
 }
+
+
+
 function Start(){
     startGame = true;
     startTimer(time, timeSpan);
     wordInput.placeholder = "";
-    
 }
+
+
+
 function newGame(){
+    document.getElementById("sessionHistory").hidden = true;
     score = 0;
     startGame = true;
     globalWord = "REDI";
     wordDiv.textContent = globalWord;
-    scoreDiv.textContent = "Our score is " + score;
+    scoreDiv.textContent = score;
     tryAgainButton.style.display = "none";
     statistics.textContent = "";
     wordInput.placeholder = "Enter REDI to start";
-
-
+    
 }
-
-
-// window.onload = function () {
-//     let fiveMinutes = 60,
-//         display = document.querySelector('#time');
-//     startTimer(fiveMinutes, display);
-// };
 
 
 
 async function main() {
 let response = await fetch ("https://random-word-api.herokuapp.com/word?number=100");
 let data = await response.json();
-console.log(data);
+
 for(let i =0; i<data.length; i++){
     words.push(data[i]);
 }
-console.log(words);
+
 }
-main()
 
-// Session history
 
+// Session History Functions
+
+//create a session object with score, date, and game mode
 function createSession(Score, gameMode) {
     let session = {
         score: Score,
         date: new Date().toLocaleString(),
         mode: gameMode
     };
-    console.log(session)
+
     return session;
 }
 
+
+//save the session object to local storage using JSON.stringify
 function saveSession(Score, gameMode) {
     let session = createSession(Score, gameMode);
     let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
     sessions.push(session);
     localStorage.setItem("sessions", JSON.stringify(sessions));
-    console.log("Session saved:", session);
 }
 
+
+//display the session history from local storage
 function displaySessions() {
     let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
     let sessionList = document.getElementById("sessionList");
     sessionList.innerHTML = "";
-    for(let i = 0; i < sessions.length; i++){
+    for(let i = sessions.length - 1; i >= 0; i--){
+        
+        // Create the main list item
         let sessionItem = document.createElement("li");
-        sessionItem.textContent = "Score: " + sessions[i].score + " | Date: " + sessions[i].date + " | Mode: " + sessions[i].mode;
+        sessionItem.className = "session-item";
+
+        // Create the top row
+        let sessionTop = document.createElement("div");
+        sessionTop.className = "session-top";
+
+        // Create the score
+        let sessionScore = document.createElement("span");
+        sessionScore.className = "session-score";
+        sessionScore.textContent = sessions[i].score;
+
+        // Create the mode
+        let sessionMode = document.createElement("span");
+        sessionMode.className = "session-mode";
+        sessionMode.textContent = sessions[i].mode;
+
+        // Create the date
+        let sessionDate = document.createElement("div");
+        sessionDate.className = "session-date";
+        sessionDate.textContent = sessions[i].date;
+
+        // Add score and mode to the top row
+        sessionTop.appendChild(sessionScore);
+        sessionTop.appendChild(sessionMode);
+
+        // Add top row and date to the list item
+        sessionItem.appendChild(sessionTop);
+        sessionItem.appendChild(sessionDate);
+
+        // Add the completed item to the list
         sessionList.appendChild(sessionItem);
-        console.log("Session displayed:", sessions[i]);
     }
 }
+
+
+
+wordInput.addEventListener('input', inputHandler);
+wordInput.addEventListener('propertychange', inputHandler);
