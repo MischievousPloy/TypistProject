@@ -17,7 +17,7 @@ wordDiv.textContent = globalWord;
 scoreDiv.textContent = score;
 
 
-let time = 10;
+let time = 60;
 let length = 0;
 let count = 0;
 
@@ -35,7 +35,6 @@ function generateWord(){
 const inputHandler = function(e) {
   if(globalWord === "REDI" && inputBox.value === globalWord){
     Start();
-    createSession(score, gameMode);  // Create a session when the game starts to keep record of the score, game mode and date
   }
  
   count = inputBox.value.length - 1;
@@ -86,9 +85,7 @@ function startTimer(duration, display) {
         if (timer <= 0) {
             clearInterval(interval);
             endGame();
-            saveSession(score, gameMode); // Save the session to local storage when the game ends
-            displaySessions(); // Load the session history from local storage and display it in table
-            document.getElementById("sessionHistory").hidden = false;
+
             return;
         }
         timer--;
@@ -125,7 +122,6 @@ function newGame(){
     tryAgainButton.style.display = "none";
     statistics.textContent = "";
     wordInput.placeholder = "Enter REDI to start";
-    
 }
 
 
@@ -140,71 +136,7 @@ for(let i =0; i<data.quotes.length; i++){
 
 }
 
-// Session History Functions
 
-//create a session object with score, date, and game mode
-function createSession(Score, gameMode) {
-    let session = {
-        score: Score,
-        date: new Date().toLocaleString(),
-        mode: gameMode
-    };
-
-    return session;
-}
-
-
-//save the session object to local storage using JSON.stringify
-function saveSession(Score, gameMode) {
-    let session = createSession(Score, gameMode);
-    let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
-    sessions.push(session);
-    localStorage.setItem("sessions", JSON.stringify(sessions));
-}
-
-
-//display the session history from local storage
-function displaySessions() {
-    let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
-    let sessionList = document.getElementById("sessionList");
-    sessionList.innerHTML = "";
-    for(let i = sessions.length - 1; i >= 0; i--){
-        
-        // Create the main list item
-        let sessionItem = document.createElement("li");
-        sessionItem.className = "session-item";
-
-        // Create the top row
-        let sessionTop = document.createElement("div");
-        sessionTop.className = "session-top";
-
-        // Create the score
-        let sessionScore = document.createElement("span");
-        sessionScore.className = "session-score";
-        sessionScore.textContent = sessions[i].score;
-
-        // Create the mode
-        let sessionMode = document.createElement("span");
-        sessionMode.className = "session-mode";
-        sessionMode.textContent = sessions[i].mode;
-
-        // Create the date
-        let sessionDate = document.createElement("div");
-        sessionDate.className = "session-date";
-        sessionDate.textContent = sessions[i].date;
-
-        // Add score and mode to the top row
-        sessionTop.appendChild(sessionScore);
-        sessionTop.appendChild(sessionMode);
-
-        // Add top row and date to the list item
-        sessionItem.appendChild(sessionTop);
-        sessionItem.appendChild(sessionDate);
-
-        // Add the completed item to the list
-        sessionList.appendChild(sessionItem);
-    }
-}
 
 wordInput.addEventListener('input', inputHandler);
 wordInput.addEventListener('propertychange', inputHandler);

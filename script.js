@@ -85,9 +85,9 @@ function startTimer(duration, display) {
         if (timer <= 0) {
             clearInterval(interval);
             endGame();
-            saveSession(score, gameMode); // Save the session to local storage when the game ends
-            displaySessions(); // Load the session history from local storage and display it in table
-            document.getElementById("sessionHistory").hidden = false;
+            saveSession(score, gameMode);
+            displaySessions();
+
             return;
         }
         timer--;
@@ -125,7 +125,6 @@ function newGame(){
     tryAgainButton.style.display = "none";
     statistics.textContent = "";
     wordInput.placeholder = "Enter REDI to start";
-    
 }
 
 
@@ -139,6 +138,7 @@ for(let i =0; i<data.length; i++){
 }
 
 }
+
 
 
 // Session History Functions
@@ -155,7 +155,7 @@ function createSession(Score, gameMode) {
 }
 
 
-//save the session object to local storage using JSON.stringify
+
 function saveSession(Score, gameMode) {
     let session = createSession(Score, gameMode);
     let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
@@ -164,7 +164,7 @@ function saveSession(Score, gameMode) {
 }
 
 
-//display the session history from local storage
+
 function displaySessions() {
     let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
     let sessionList = document.getElementById("sessionList");
