@@ -32,7 +32,7 @@ function generateWord(){
 const inputHandler = function(e) {
   if(globalWord === "REDI" && inputBox.value === globalWord){
     Start();
-    createSession(score, gameMode);
+    createSession(score, gameMode);  // Create a session when the game starts to keep record of the score, game mode and date
   }
 
   count = inputBox.value.length - 1;
@@ -116,11 +116,12 @@ function Start(){
 
 
 function newGame(){
+    document.getElementById("sessionHistory").hidden = true;
     score = 0;
     startGame = true;
     globalWord = "REDI";
     wordDiv.textContent = globalWord;
-    scoreDiv.textContent = "Our score is " + score;
+    scoreDiv.textContent = score;
     tryAgainButton.style.display = "none";
     statistics.textContent = "";
     wordInput.placeholder = "Enter REDI to start";
@@ -140,6 +141,9 @@ for(let i =0; i<data.length; i++){
 
 
 
+// Session History Functions
+
+//create a session object with score, date, and game mode
 function createSession(Score, gameMode) {
     let session = {
         score: Score,
@@ -165,9 +169,40 @@ function displaySessions() {
     let sessions = JSON.parse(localStorage.getItem("sessions")) || [];
     let sessionList = document.getElementById("sessionList");
     sessionList.innerHTML = "";
-    for(let i = 0; i < sessions.length; i++){
+    for(let i = sessions.length - 1; i >= 0; i--){
+        
+        // Create the main list item
         let sessionItem = document.createElement("li");
-        sessionItem.textContent = "Score: " + sessions[i].score + " | Date: " + sessions[i].date + " | Mode: " + sessions[i].mode;
+        sessionItem.className = "session-item";
+
+        // Create the top row
+        let sessionTop = document.createElement("div");
+        sessionTop.className = "session-top";
+
+        // Create the score
+        let sessionScore = document.createElement("span");
+        sessionScore.className = "session-score";
+        sessionScore.textContent = sessions[i].score;
+
+        // Create the mode
+        let sessionMode = document.createElement("span");
+        sessionMode.className = "session-mode";
+        sessionMode.textContent = sessions[i].mode;
+
+        // Create the date
+        let sessionDate = document.createElement("div");
+        sessionDate.className = "session-date";
+        sessionDate.textContent = sessions[i].date;
+
+        // Add score and mode to the top row
+        sessionTop.appendChild(sessionScore);
+        sessionTop.appendChild(sessionMode);
+
+        // Add top row and date to the list item
+        sessionItem.appendChild(sessionTop);
+        sessionItem.appendChild(sessionDate);
+
+        // Add the completed item to the list
         sessionList.appendChild(sessionItem);
     }
 }

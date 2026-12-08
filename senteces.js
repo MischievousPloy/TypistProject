@@ -97,9 +97,8 @@ function startTimer(duration, display) {
 function endGame(){
     startGame = false;
     let wordsPerSecond = (score / time).toFixed(2);
-    statistics.textContent = "You scored " + score + " words. Congratulations!"
-    +" Words per second: " + wordsPerSecond
-    globalWord = "REDI";
+    statistics.textContent = "You scored " + score + " sentences. Congratulations!" // This to me doesn't make much sense, and might be better to just skip sentence mode.
+    +" Sentences per second: " + wordsPerSecond // Alternatively, count words per minute, by counting spaces in the sentences, divide by 60 to show words per minute.
     tryAgainButton.style.display = "block";
 }
 
@@ -114,11 +113,12 @@ function Start(){
 
 
 function newGame(){
+    document.getElementById("sessionHistory").hidden = true;
     score = 0;
     startGame = true;
     globalWord = "REDI";
     wordDiv.textContent = globalWord;
-    scoreDiv.textContent = "Our score is " + score;
+    scoreDiv.textContent = score;
     tryAgainButton.style.display = "none";
     statistics.textContent = "";
     wordInput.placeholder = "Enter REDI to start";
