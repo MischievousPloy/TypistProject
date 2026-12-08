@@ -11,7 +11,7 @@ tryAgainButton.style.display = "none";
 
 
 
-let time = 10;
+let time = 15;
 let gameMode = "Words";
 let startGame = false;;
 let globalWord =  "REDI";
@@ -103,6 +103,7 @@ function endGame(){
     +" Words per second: " + wordsPerSecond
     globalWord = "REDI";
     tryAgainButton.style.display = "block";
+    document.getElementById("sessionHistory").hidden = false;
 }
 
 
